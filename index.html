@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Expert - Generator & Scanner</title>
+    <link rel="stylesheet" href="src/css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+</head>
+<body>
+
+    <div class="container">
+        <h1>📊 QR Code Hub</h1>
+        
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('generate-section', this)">✨ Generator</button>
+            <button class="tab-btn" onclick="switchTab('scan-section', this)">🔍 Scanner</button>
+        </div>
+
+        <div id="generate-section" class="tab-content active">
+            <div class="input-group">
+                <label>Enter Text or URL</label>
+                <input type="text" id="qr-text" placeholder="https://google.com or any text...">
+            </div>
+            <button class="btn" onclick="generateQR()">Generate QR Code</button>
+            
+            <div id="qr-result-box" class="result-box" style="display: none;">
+                <div id="qrcode"></div>
+                <button class="btn-download" onclick="downloadQR()">Download Image 💾</button>
+            </div>
+        </div>
+
+        <div id="scan-section" class="tab-content">
+            <div class="upload-box">
+                <label for="qr-file-input" class="file-label">
+                    📁 Upload QR Code Image
+                </label>
+                <input type="file" id="qr-file-input" accept="image/*" onchange="scanUploadedQR(this)">
+            </div>
+            
+            <div id="scan-result-box" class="result-box" style="display: none;">
+                <h3>Decoded Content:</h3>
+                <p id="scanned-text"></p>
+                <button class="btn-copy" onclick="copyScannedText()">Copy Text 📋</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="src/js/app.js"></script>
+</body>
+</html>
